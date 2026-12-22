@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#183d32" />
+    <title>Zakat Calculator | Calculate with Confidence</title>
+    <link rel="stylesheet" href="zakat.css" />
+    <script src="zakat.js" defer></script>
+  </head>
+  <body>
+    <header class="site-header">
+      <a class="brand" href="#" aria-label="Zakat Calculator home">
+        <span class="brand-mark" aria-hidden="true">☾</span>
+        <span>
+          <strong>Zakat Calculator</strong>
+          <small>Calculate your giving with care</small>
+        </span>
+      </a>
+      <span class="header-note">A simple guide to your assets</span>
+    </header>
+
+    <main class="page-shell">
+      <section class="intro">
+        <p class="eyebrow">A thoughtful way to give</p>
+        <h1>Calculate your Zakat</h1>
+        <p>
+          Enter your cash, gold, or silver details to see an estimated 2.5%
+          calculation.
+        </p>
+      </section>
+
+      <section class="asset-section">
+        <div class="asset-heading">
+          <h2>Add New Asset</h2>
+          <p>Add your gold, silver, cash or property details.</p>
+        </div>
+
+        <div class="asset-form">
+          <!-- Asset Type -->
+          <div class="field">
+            <label for="asset-type">Select Asset Type</label>
+
+            <select id="asset-type">
+              <option value="gold">Gold</option>
+              <option value="silver">Silver</option>
+              <option value="cash">Cash</option>
+              <option value="property">Property</option>
+            </select>
+          </div>
+
+          <!-- Asset Name -->
+          <div class="field">
+            <label for="asset-name">Asset Name</label>
+
+            <input
+              type="text"
+              id="asset-name"
+              placeholder="e.g. Necklace, Ring, Bank Balance"
+            />
+          </div>
+
+          <!-- Dynamic Inputs -->
+          <div id="asset-inputs"></div>
+
+          <!-- Add Button -->
+          <button type="button" id="add-asset">+ Add Asset</button>
+        </div>
+      </section>
+
+      <!-- Added Assets -->
+      <!-- <section class="asset-list-section">
+        <h2>Your Assets</h2> -->
+
+        <!-- <div id="asset-list"></div>
+      </section>
+
+      ASSET CALCULATION RESULT -->
+
+<div class="calculation-result">
+
+    <h2>Asset Calculation Details</h2>
+
+    <div id="calculation-list"></div>
+
+    <div class="final-result">
+        <h3>Total Zakat Payable</h3>
+        <h2 id="total-zakat">₹0.00</h2>
+    </div>
+
+</div>
+
+     <!-- ZAKAT SUMMARY -->
+
+<section class="zakat-summary">
+
+    <h2>Zakat Summary</h2>
+
+    <p class="summary-description">
+        A complete overview of your added assets and estimated Zakat.
+    </p>
+
+    <div id="zakat-summary-content"></div>
+
+</section>
