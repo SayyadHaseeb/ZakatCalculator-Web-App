@@ -1,0 +1,622 @@
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@400;500;600;700&display=swap');
+
+/* ==============================
+   ROOT VARIABLES
+================================ */
+
+:root {
+    --forest: #173f32;
+    --forest-dark: #102f26;
+    --forest-light: #eaf0e9;
+
+    --gold: #b99a58;
+    --gold-light: #e5d5ad;
+
+    --ivory: #f8f6ef;
+    --white: #ffffff;
+
+    --text: #29372f;
+    --muted: #81877f;
+
+    --border: #e9e4d8;
+
+    --shadow: 0 12px 35px rgba(36, 52, 40, 0.06);
+}
+
+/* ==============================
+   GLOBAL
+================================ */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background: var(--ivory);
+    color: var(--text);
+    font-family: 'DM Sans', sans-serif;
+    line-height: 1.6;
+}
+
+button,
+input,
+select {
+    font: inherit;
+}
+
+/* ==============================
+   HEADER
+================================ */
+
+.site-header {
+    min-height: 88px;
+    padding: 15px 8%;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    background: var(--white);
+    border-bottom: 1px solid var(--border);
+}
+
+.brand {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+
+    color: var(--forest);
+    text-decoration: none;
+}
+
+.brand-mark {
+    width: 49px;
+    height: 49px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    background: var(--forest);
+    color: var(--gold-light);
+
+    border: 2px solid var(--gold);
+    border-radius: 50%;
+
+    font-size: 29px;
+}
+
+.brand strong {
+    display: block;
+    font-family: 'Playfair Display', serif;
+    font-size: 22px;
+}
+
+.brand small {
+    color: var(--muted);
+    font-size: 12px;
+}
+
+.header-note {
+    color: var(--forest);
+    font-size: 13px;
+    letter-spacing: 0.5px;
+}
+
+/* ==============================
+   MAIN CONTAINER
+================================ */
+
+.page-shell {
+    width: min(1100px, 90%);
+    margin: auto;
+    padding: 55px 0;
+}
+
+/* ==============================
+   HERO SECTION
+================================ */
+
+.intro {
+    position: relative;
+    overflow: hidden;
+
+    padding: 75px 25px;
+    margin-bottom: 38px;
+
+    text-align: center;
+
+    background:
+        linear-gradient(
+            135deg,
+            #1c5140,
+            #10372b
+        );
+
+    border: 1px solid var(--gold);
+    border-radius: 4px 4px 28px 28px;
+}
+
+/* Decorative pattern */
+
+.intro::before,
+.intro::after {
+    content: "✧";
+    position: absolute;
+
+    color: rgba(224, 201, 148, 0.16);
+    font-size: 115px;
+}
+
+.intro::before {
+    top: 5px;
+    left: 45px;
+}
+
+.intro::after {
+    bottom: 0;
+    right: 45px;
+}
+
+.eyebrow {
+    color: var(--gold-light);
+
+    font-size: 12px;
+    font-weight: 700;
+
+    letter-spacing: 4px;
+    text-transform: uppercase;
+
+    margin-bottom: 18px;
+}
+
+.intro h1 {
+    color: var(--white);
+
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(35px, 5vw, 52px);
+
+    font-weight: 500;
+    margin-bottom: 15px;
+}
+
+.intro > p:last-child {
+    color: #d9e6dc;
+    font-size: 15px;
+}
+
+/* ==============================
+   COMMON SECTIONS
+================================ */
+
+.asset-section,
+.asset-list-section,
+.calculation-result,
+.zakat-summary {
+
+    background: var(--white);
+
+    padding: 32px;
+    margin-bottom: 28px;
+
+    border: 1px solid var(--border);
+    border-radius: 15px;
+
+    box-shadow: var(--shadow);
+}
+
+.asset-heading {
+    margin-bottom: 28px;
+}
+
+.asset-heading h2,
+.asset-list-section h2,
+.calculation-result > h2,
+.zakat-summary > h2 {
+
+    color: var(--forest);
+
+    font-family: 'Playfair Display', serif;
+    font-size: 27px;
+    font-weight: 600;
+
+    margin-bottom: 5px;
+}
+
+.asset-heading p {
+    color: var(--muted);
+    font-size: 14px;
+}
+
+/* ==============================
+   ASSET FORM
+================================ */
+
+.asset-form {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 22px;
+    align-items: end;
+}
+
+.field {
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+
+    min-width: 0;
+}
+
+.field label {
+    color: var(--forest);
+    font-size: 13px;
+    font-weight: 700;
+}
+
+.field input,
+.field select {
+
+    width: 100%;
+    height: 50px;
+
+    padding: 0 15px;
+
+    color: var(--text);
+    background: #fdfcf9;
+
+    border: 1px solid #e5e1d6;
+    border-radius: 8px;
+
+    outline: none;
+    transition: 0.25s;
+}
+
+.field input::placeholder {
+    color: #a5aaa3;
+}
+
+.field input:focus,
+.field select:focus {
+    border-color: var(--gold);
+
+    box-shadow: 0 0 0 3px rgba(185, 154, 88, 0.12);
+}
+
+/* Dynamic inputs */
+
+#asset-inputs {
+    grid-column: 1 / -1;
+
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 22px;
+
+    width: 100%;
+}
+
+/* ==============================
+   ADD BUTTON
+================================ */
+
+#add-asset {
+    grid-column: 1 / -1;
+
+    width: 100%;
+    height: 52px;
+
+    color: var(--white);
+    background: var(--forest);
+
+    border: 1px solid var(--gold);
+    border-radius: 8px;
+
+    font-size: 14px;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+#add-asset:hover {
+    background: var(--forest-dark);
+    box-shadow: 0 6px 18px rgba(23, 63, 50, 0.15);
+}
+
+/* ==============================
+   ASSET CALCULATION
+================================ */
+
+.calculation-result > h2 {
+    margin-bottom: 25px;
+}
+
+.calculation-card {
+    position: relative;
+
+    padding: 25px;
+    margin-bottom: 18px;
+
+    background: #fdfcf9;
+
+    border: 1px solid var(--border);
+    border-left: 4px solid var(--gold);
+
+    border-radius: 10px;
+
+    transition: 0.25s;
+}
+
+.calculation-card:hover {
+    box-shadow: var(--shadow);
+    transform: translateY(-2px);
+}
+
+.calculation-card h3 {
+    color: var(--forest);
+
+    font-family: 'Playfair Display', serif;
+    font-size: 22px;
+
+    margin-bottom: 13px;
+}
+
+.calculation-card p {
+    color: var(--muted);
+    font-size: 14px;
+    margin-bottom: 7px;
+}
+
+.calculation-card h4 {
+    color: var(--forest);
+
+    font-size: 16px;
+    margin-top: 15px;
+}
+
+/* ==============================
+   DELETE BUTTON
+================================ */
+
+.delete-btn {
+    margin-top: 18px;
+    padding: 10px 20px;
+
+    color: #a34b40;
+    background: #fff7f5;
+
+    border: 1px solid #efd5cf;
+    border-radius: 7px;
+
+    font-size: 13px;
+    font-weight: 600;
+
+    cursor: pointer;
+    transition: 0.25s;
+}
+
+.delete-btn:hover {
+    color: white;
+    background: #a34b40;
+    border-color: #a34b40;
+}
+
+/* ==============================
+   FINAL ZAKAT RESULT
+================================ */
+
+.final-result {
+    position: relative;
+    overflow: hidden;
+
+    margin-top: 30px;
+    padding: 35px 20px;
+
+    text-align: center;
+
+    background: var(--forest-dark);
+
+    border: 1px solid var(--gold);
+    border-radius: 12px;
+}
+
+.final-result::after {
+    content: "✧";
+    position: absolute;
+
+    right: 25px;
+    bottom: 0;
+
+    color: rgba(229, 213, 173, 0.13);
+    font-size: 85px;
+}
+
+.final-result h3 {
+    color: var(--gold-light);
+
+    font-size: 13px;
+    font-weight: 600;
+
+    letter-spacing: 2px;
+    text-transform: uppercase;
+}
+
+.final-result h2 {
+    color: var(--white);
+
+    font-family: 'Playfair Display', serif;
+    font-size: 40px;
+
+    margin-top: 10px;
+}
+
+/* ==============================
+   ZAKAT SUMMARY
+================================ */
+
+.zakat-summary {
+    background: var(--forest-light);
+    border-color: #d8e3d8;
+}
+
+/* ==============================
+   EMPTY ASSET LIST
+================================ */
+
+#asset-list:empty::after {
+    content: "No assets added yet.";
+    display: block;
+
+    padding: 20px;
+
+    color: var(--muted);
+    text-align: center;
+
+    background: #fdfcf9;
+    border: 1px dashed var(--gold-light);
+    border-radius: 8px;
+}
+
+/* ZAKAT SUMMARY */
+
+.zakat-summary {
+    background: #ffffff;
+    padding: 35px;
+    margin-top: 35px;
+    border-radius: 18px;
+    border: 1px solid #e1eae3;
+    box-shadow: 0 8px 25px rgba(24, 61, 50, 0.06);
+}
+
+.zakat-summary h2 {
+    color: #183d32;
+    font-family: Georgia, serif;
+    font-size: 28px;
+    margin-bottom: 10px;
+}
+
+.summary-description {
+    color: #7b8980;
+    margin-bottom: 25px;
+}
+
+.summary-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+}
+
+.summary-card {
+    background: #f3f8f4;
+    border: 1px solid #e0ebe2;
+    border-radius: 14px;
+    padding: 22px;
+}
+
+.summary-card h3 {
+    color: #64776b;
+    font-size: 15px;
+    margin-bottom: 12px;
+}
+
+.summary-card p {
+    color: #183d32;
+    font-size: 23px;
+    font-weight: bold;
+}
+
+.summary-card:nth-child(3) {
+    background: #183d32;
+}
+
+.summary-card:nth-child(3) h3,
+.summary-card:nth-child(3) p {
+    color: #ffffff;
+}
+
+.summary-breakdown {
+    margin-top: 25px;
+    padding: 22px;
+    background: #fafcf9;
+    border-radius: 14px;
+    border: 1px solid #e7eee8;
+}
+
+.summary-breakdown h3 {
+    color: #183d32;
+    margin-bottom: 15px;
+    font-family: Georgia, serif;
+}
+
+.summary-breakdown p {
+    color: #64776b;
+    padding: 9px 0;
+    border-bottom: 1px solid #e8eee9;
+}
+
+@media (max-width: 700px) {
+
+    .summary-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .zakat-summary {
+        padding: 22px;
+    }
+
+}
+
+/* ==============================
+   RESPONSIVE DESIGN
+================================ */
+
+@media (max-width: 700px) {
+
+    .site-header {
+        padding: 15px 5%;
+    }
+
+    .header-note {
+        display: none;
+    }
+
+    .page-shell {
+        width: 92%;
+        padding: 30px 0;
+    }
+
+    .intro {
+        padding: 55px 18px;
+    }
+
+    .intro::before {
+        left: 5px;
+    }
+
+    .intro::after {
+        right: 5px;
+    }
+
+    .asset-section,
+    .asset-list-section,
+    .calculation-result,
+    .zakat-summary {
+        padding: 22px;
+    }
+
+    .asset-form,
+    #asset-inputs {
+        grid-template-columns: 1fr;
+        gap: 18px;
+    }
+
+    .intro h1 {
+        font-size: 34px;
+    }
+
+    .final-result h2 {
+        font-size: 32px;
+    }
+}
